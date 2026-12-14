@@ -7,7 +7,7 @@ TC: O(N)
 - O(M): 경로 요소 순회 및 Stack 처리
 - O(N): '/'.join(stk)
 
-SC: O(M)
+SC: O(N)
 - O(N): split()으로 생성된 문자열 리스트
 - O(M): Stack
 - O(N): 반환 문자열 생성
