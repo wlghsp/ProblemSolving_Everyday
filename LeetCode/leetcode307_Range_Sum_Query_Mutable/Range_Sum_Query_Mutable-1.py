@@ -1,6 +1,6 @@
 from typing import List
 """
-Fenwick Tree (Binary Indexd Tree, BIT)
+Fenwick Tree (Binary Indexed Tree, BIT)
 
 N: 원본 배열의 크기
 
@@ -9,7 +9,7 @@ N: 원본 배열의 크기
 - 내부 배열은 1-based 인덱스를 사용
 - 각 노드는 전체 누적합이 아닌 특정 구간의 합을 저장
 
-query(i, delta):
+query(i):
 - 1번부터 i번까지의 누적합 반환
 - 현재 노드의 구간합을 더하고 lowbit만큼 왼쪽으로 이동
 - i -= i & -i
@@ -21,7 +21,7 @@ update(i, delta):
 - i == 0 이면 무한 루프가 발생하므로 반드시 1-based 사용
 
 TC:
-- 초기화: O(N)
+- 초기화: O(N log N) (update를 N번 호출)
 - 원소 갱신: O(log N)
 - 누적합 조회: O(log N)
 - 구간합 조회: O(log N)
