@@ -26,7 +26,6 @@ class Solution:
             # 변화량 기록
             ft.update(first, seats)
             ft.update(last + 1, -seats) 
-        print(ft.tree)
 
         # 각 항공편의 예약 좌석 수 계산
         return [ft.query(i) for i in range(1, n + 1)]
