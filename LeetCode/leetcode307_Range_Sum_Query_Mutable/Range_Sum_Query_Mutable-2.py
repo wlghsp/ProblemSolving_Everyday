@@ -1,5 +1,29 @@
 from typing import List
 
+"""
+2. Segment Tree (재귀)
+
+핵심 아이디어:
+- 노드 하나가 구간 하나의 합을 저장하고, 부모는 두 자식의 합
+- query: 안 겹침 -> 0, 완전히 포함 -> 저장된 값, 일부 겹침 -> 양쪽 자식
+- update: index가 속한 한쪽으로만 내려가고, 돌아오면 부모를 재계산
+
+불변식:
+- tree[node] = node가 담당하는 구간 [start, end]의 합
+
+TC:
+- build: O(N), 노드 2N - 1개를 한 번씩 방문
+- query / update: O(log N), 트리의 높이가 O(log N)
+
+SC: O(N)
+- tree 배열 4N, 재귀 호출 스택 O(log N)
+
+기존 풀이(Fenwick Tree)와의 차이:
+- 누적합을 빼지 않고 구간 조각을 합치므로 최댓값, 최솟값에도 적용 가능
+- 이전 값을 따로 저장할 필요 없음
+
+"""
+
 class SegmentTree:
     def __init__(self, nums: list[int]):
         self.n = len(nums)
