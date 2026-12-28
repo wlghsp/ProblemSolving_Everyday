@@ -4,22 +4,19 @@ class SegmentTree:
     def __init__(self, nums: list[int]):
         self.n = len(nums)
         self.tree = [0] * (4 * self.n)
-        self._build(nums, 1, 0, self.n - 1)
+        self.build(nums, 1, 0, self.n - 1)
 
-    def _build(self, nums, node, start, end):
+    def build(self, nums, node, start, end):
         if start == end:
             # 리프 노드의 값 저장
             self.tree[node] = nums[start]
             return
         mid = (start + end) // 2
-        self._build(nums, 2 * node, start, mid)
-        self._build(nums, 2 * node + 1, mid + 1, end)
+        self.build(nums, 2 * node, start, mid)
+        self.build(nums, 2 * node + 1, mid + 1, end)
         self.tree[node] = self.tree[2 * node] + self.tree[2 * node + 1]
 
-    def query(self, left, right):
-        return self._query(1, 0, self.n - 1, left, right)
-        
-    def _query(self, node, start, end, left, right):
+    def query(self, node, start, end, left, right):
         # 1. 겹치지 않음: 합에 영향이 없는 0 반환
         if right < start or end < left:
             return 0
@@ -30,14 +27,11 @@ class SegmentTree:
         
         # 3. 일부만 겹침: 양쪽 자식에게 나눠서 질문
         mid = (start + end) // 2
-        left_sum = self._query(2 * node, start, mid, left, right)
-        right_sum = self._query(2 * node + 1, mid + 1, end, left, right)
+        left_sum = self.query(2 * node, start, mid, left, right)
+        right_sum = self.query(2 * node + 1, mid + 1, end, left, right)
         return left_sum + right_sum
 
-    def update(self,index, val):
-        self._update(1, 0, self.n - 1, index, val)
-        
-    def _update(self, node, start, end, index, val):
+    def update(self, node, start, end, index, val):
         # 1. 리프 도착: 실제 값을 교체
         if start == end:
             self.tree[node] = val
@@ -46,9 +40,9 @@ class SegmentTree:
         # 2. index가 속한 쪽 자식으로만 내려감
         mid = (start + end) // 2
         if index <= mid:
-            self._update(2 * node, start, mid, index, val)
+            self.update(2 * node, start, mid, index, val)
         else:
-            self._update(2 * node + 1, mid + 1, end, index, val)
+            self.update(2 * node + 1, mid + 1, end, index, val)
         
         # 3. 돌아오면서 부모의 합을 다시 계산
         self.tree[node] = self.tree[2 * node] + self.tree[2 * node + 1] 
@@ -58,10 +52,10 @@ class NumArray:
         self.st = SegmentTree(nums)
 
     def update(self, index: int, val: int) -> None:
-        self.st.update(index, val)
+        self.st.update(1, 0, self.st.n - 1, index, val)
 
     def sumRange(self, left: int, right: int) -> int:
-        return self.st.query(left, right)
+        return self.st.query(1, 0, self.st.n - 1, left, right)
 
 
 if __name__ == "__main__":
