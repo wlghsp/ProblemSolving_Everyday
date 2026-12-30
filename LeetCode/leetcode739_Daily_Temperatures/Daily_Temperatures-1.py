@@ -1,15 +1,31 @@
 from typing import List
 
+"""
+Monotonic Stack (Next Greater Element)
+
+핵심 아이디어:
+- 아직 더 따뜻한 날을 못 찾은 날들의 인덱스를 스택에 둔다.
+- 오늘보다 추운 날을 꺼내면서 그 날의 답을 확정한다.
+
+불변식:
+- 스택에는 답이 정해지지 않은 날만 있고, 온도는 뒤로 갈수록 높아지지 않는다. 
+
+TC: O(N)
+- 각 인덱스는 한 번 들어가고 최대 한 번 나온다. (분할 상환)
+
+SC: O(N)
+- 온도가 계속 높아지지 않으면 스택에 N개가 남는다. (반환 배열 제외)
+"""
 
 class Solution:
     def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
         stk = []
         res = [0] * len(temperatures)
-        for i in range(len(temperatures)):
-            while stk and stk[-1][0] < temperatures[i]:
-                _, idx = stk.pop()
-                res[idx] = i - idx
-            stk.append((temperatures[i], i))
+        for curr in range(len(temperatures)):
+            while stk and temperatures[stk[-1]] < temperatures[curr]:
+                prev = stk.pop()
+                res[prev] = curr - prev
+            stk.append(curr)
         return res            
 
 
